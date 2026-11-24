@@ -59,3 +59,17 @@ Playwright Inspector - Debug step by step and inspect locators
 UI Mode -	Run and investigate tests interactively
 VS Code Debugger -	Debug TypeScript code and variables
 Trace Viewer	- Investigate recorded test execution
+
+
+
+otp login
+sepreat locator and assertion
+applicaiotn utils -> common utils -> application 
+page object factory - > another term
+bseapage-> screenshot add 
+beforeeach login
+
+test data, userdata seperate, loocator sepreate page 
+pages file not ot harcdoe
+apply the base utitly file
+add custom fixture
