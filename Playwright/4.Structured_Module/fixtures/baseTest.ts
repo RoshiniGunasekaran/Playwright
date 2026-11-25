@@ -25,6 +25,7 @@ export const test = base.extend<FrameworkFixtures>({
   },
 
   // Playwright requires the first argument to be an object pattern, so we write {} (we need nothing).
+  // eslint-disable-next-line no-empty-pattern -- Playwright demands an object pattern as first argument
   otpPhone: async ({}, use) => {
     await use(randomPhoneNumber());
   },

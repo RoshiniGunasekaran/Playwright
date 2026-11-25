@@ -442,5 +442,112 @@
       "Use the fixture"
     ],
     "expected": "Matches ^[6-9]\\d{9}$"
+  },
+  {
+    "id": "TC_API_001",
+    "scenario": "API: valid password login returns the success contract and creates a session",
+    "preconditions": "App running (API only, no browser).",
+    "steps": [
+      "POST /api/login with the valid user",
+      "GET /api/me"
+    ],
+    "expected": "200 + {ok:true}; /api/me returns identity and method Password matching the contract"
+  },
+  {
+    "id": "TC_API_002",
+    "scenario": "API: login rejected - wrong password",
+    "preconditions": "App running (API only, no browser).",
+    "steps": [
+      "POST /api/login with a wrong password",
+      "GET /api/me"
+    ],
+    "expected": "401 + error contract; no session created (/api/me is 401)"
+  },
+  {
+    "id": "TC_API_003",
+    "scenario": "API: login rejected - missing username",
+    "preconditions": "App running (API only, no browser).",
+    "steps": [
+      "POST /api/login with an empty username"
+    ],
+    "expected": "400 + error contract; no session created"
+  },
+  {
+    "id": "TC_API_004",
+    "scenario": "API: login rejected - locked account",
+    "preconditions": "App running (API only, no browser).",
+    "steps": [
+      "POST /api/login with the locked user"
+    ],
+    "expected": "403 + error contract; no session created"
+  },
+  {
+    "id": "TC_API_005",
+    "scenario": "API: login rejected - empty request body",
+    "preconditions": "App running (API only, no browser).",
+    "steps": [
+      "POST /api/login with {}"
+    ],
+    "expected": "400 + error contract; no session created"
+  },
+  {
+    "id": "TC_API_006",
+    "scenario": "API: OTP send follows the contract and never exposes the code",
+    "preconditions": "App running (API only, no browser).",
+    "steps": [
+      "POST /api/otp/send with a random valid phone"
+    ],
+    "expected": "200 + contract (no extra fields); no 6-digit code in the response body"
+  },
+  {
+    "id": "TC_API_007",
+    "scenario": "API: OTP send rejects an invalid phone number",
+    "preconditions": "App running (API only, no browser).",
+    "steps": [
+      "POST /api/otp/send with phone 12345"
+    ],
+    "expected": "400 + error contract"
+  },
+  {
+    "id": "TC_API_008",
+    "scenario": "API: full OTP flow - correct code logs in and cannot be reused",
+    "preconditions": "App running (API only, no browser).",
+    "steps": [
+      "Send OTP",
+      "Read OTP from the test inbox",
+      "Verify it",
+      "Verify the same code again"
+    ],
+    "expected": "First verify 200; second verify 400 'request an OTP'"
+  },
+  {
+    "id": "TC_API_009",
+    "scenario": "API: three wrong OTPs lock the code, even the correct one is refused",
+    "preconditions": "App running (API only, no browser).",
+    "steps": [
+      "Send OTP",
+      "Verify 3 wrong codes",
+      "Verify the correct code"
+    ],
+    "expected": "Statuses 401, 401, 429; then the correct code gets 429"
+  },
+  {
+    "id": "TC_API_010",
+    "scenario": "API: test endpoints refuse a missing or wrong API key",
+    "preconditions": "App running (API only, no browser).",
+    "steps": [
+      "GET the SMS inbox without a key",
+      "GET it with a wrong key"
+    ],
+    "expected": "Both 401"
+  },
+  {
+    "id": "TC_API_011",
+    "scenario": "API: protected page redirects an anonymous user",
+    "preconditions": "App running (API only, no browser).",
+    "steps": [
+      "GET /dashboard without a session (no redirect following)"
+    ],
+    "expected": "302 to /login and Cache-Control contains no-store"
   }
 ]

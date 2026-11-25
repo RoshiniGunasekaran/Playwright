@@ -12,8 +12,13 @@ export default defineConfig({
   // On a CI server, fail the run if someone forgot a test.only in the code.
   forbidOnly: env.isCI,
 
-  // No retries. A retry can hide a flaky test, so a failed test must stay failed.
-  retries: 0,
+  // Local: no retries, so a flaky test is felt immediately.
+  // CI: one retry, but it is never silent. A test that passes only on retry is reported as
+  // "flaky" in the summary and its trace is kept, so the flakiness is visible and can be fixed.
+  retries: env.isCI ? 1 : 0,
+
+  // CI machines are small and shared: a fixed worker count gives predictable timing.
+  workers: env.isCI ? 2 : undefined,
 
   timeout: 30 * 1000,          // one test may take up to 30 seconds
   expect: { timeout: 5 * 1000 }, // expect() waits up to 5 seconds
@@ -30,7 +35,7 @@ export default defineConfig({
     baseURL: env.baseUrl,
     headless: true,                  // "--headed" on the command line overrides this
     screenshot: 'only-on-failure',   // automatic screenshot when a test fails
-    trace: 'retain-on-failure',      // keep the trace file only for failed tests
+    trace: env.isCI ? 'on-first-retry' : 'retain-on-failure', // CI: trace only when a retry happens
     video: 'retain-on-failure',      // keep the video only for failed tests
   },
 
@@ -45,6 +50,8 @@ export default defineConfig({
   // If the app is already running, it is reused.
   webServer: {
     command: 'npm run app',
+    // The app's test tools are fail-closed, so the test run switches them on explicitly.
+    env: { TEST_MODE: 'true', TEST_API_KEY: env.testApiKey, APP_PORT: String(env.appPort) },
     url: env.baseUrl,
     reuseExistingServer: !env.isCI,
     timeout: 30 * 1000,

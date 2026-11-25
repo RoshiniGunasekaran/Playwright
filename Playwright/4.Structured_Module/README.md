@@ -31,6 +31,9 @@ npm run typecheck
 | Headed (see the browser) | `npm run test:headed` |
 | One browser | `npm run test:chromium` / `test:firefox` / `test:webkit` |
 | Auth tests / OTP tests only | `npm run test:auth` / `npm run test:otp` |
+| API tests only (no browser, ~2 s) | `npm run test:api` |
+| Smoke subset (tests tagged `@smoke`) | `npm run test:smoke` |
+| Lint / typecheck | `npm run lint` / `npm run typecheck` |
 | One file | `npx playwright test tests/auth/login.spec.ts` |
 | One test by ID | `npx playwright test -g "TC_OTP_002"` |
 | One test, one browser, headed | `npx playwright test -g "TC_OTP_002" --project=firefox --headed` |
@@ -93,7 +96,27 @@ Assertions know *what to check*. Data files hold *the values*.
 - HTML report: `reports/html` (`npm run report`)
 - Screenshot on failure, trace and video kept **only for failed tests** (`reports/test-results`)
 - Open a trace: `npx playwright show-trace <path>/trace.zip`
-- Retries are **0** on purpose: a retry would hide a flaky test.
+- Retries: **0 locally** (a flaky test is felt at once). **1 in CI**, never silent: a test that passes only on
+  retry is listed as *flaky* in the summary and its trace is kept (`trace: on-first-retry`).
+
+## Security of the test setup
+- The app's test tools (fake SMS inbox, expire-OTP) are **fail-closed**: off unless `TEST_MODE=true`, and the app
+  refuses to start with `TEST_MODE=true` and no `TEST_API_KEY`. The test run switches them on itself (`webServer.env`).
+  If you start the app by hand with `npm run app`, keep `TEST_MODE=true` in your `.env`.
+- The session secret is random per start (or `SESSION_SECRET`). In CI, `TEST_API_KEY` must come from a CI secret;
+  `config/env.ts` throws if it is missing (the local default exists only for a laptop).
+
+## Test layers
+| Layer | Where | Speed | What it proves |
+|---|---|---|---|
+| API | `tests/api` | ~20 ms each | the business rules (3 attempts, expiry, one-time use) and the response contracts |
+| UI / E2E | `tests/auth`, `tests/otp` | ~1 s each | the screens show the result of those rules, and the user journey works |
+| Framework | `tests/framework` | fast | helpers, locators and BasePage behave as the framework promises |
+
+## CI (`.github/workflows/playwright.yml`)
+Job 1 `quality-gate` (typecheck, lint, API tests, smoke) must pass before job 2 `regression` runs every test on
+chromium, firefox and webkit as parallel matrix jobs. Reports are uploaded as artifacts even when tests fail.
+A nightly schedule runs the full matrix. Add `TEST_API_KEY` under repo Settings > Secrets.
 
 ## Test cases
 All test cases with scenario, preconditions, steps, expected and actual result, and status per browser:

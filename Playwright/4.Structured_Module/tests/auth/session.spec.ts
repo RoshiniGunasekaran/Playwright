@@ -52,7 +52,7 @@ test.describe('Session after login', () => {
     await verify.dashboard.expectLoggedIn(users.validUser.fullName, loginData.dashboard.methodPassword, users.validUser.username);
   });
 
-  test('TC_SESS_006: a second tab of the same browser shares the session', async ({ context, verify }) => {
+  test('TC_SESS_006: a second tab of the same browser shares the session', async ({ context }) => {
     const secondTab = await context.newPage();
     const secondPages = new PageFactory(secondTab); // the factory also works for any extra page
     const secondVerify = new Assertions(secondTab);

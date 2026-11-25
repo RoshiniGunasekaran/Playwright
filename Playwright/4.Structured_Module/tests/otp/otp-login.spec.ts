@@ -46,7 +46,7 @@ test.describe('OTP login', () => {
     await verify.otp.expectPhoneStepOnly();
   });
 
-  test('TC_OTP_002: valid phone + valid OTP logs the user in', async ({ pages, verify, request, otpPhone }) => {
+  test('TC_OTP_002: valid phone + valid OTP logs the user in', { tag: '@smoke' }, async ({ pages, verify, request, otpPhone }) => {
     await pages.otpLoginPage.requestOtp(otpPhone);
     await verify.otp.expectStatusMessage(otpData.messages.otpSent);
     await verify.otp.expectOtpStepShown(otpPhone);

@@ -1,10 +1,21 @@
 # Test cases and execution results
 
-Generated from the last run (2026-11-24T02:57:03.167Z). Browsers in this run: chromium.
+Generated from the last run (2026-11-25T02:26:41.319Z). Browsers in this run: chromium.
 Browsers that were not in the run show "Not run". They are never reported as passed.
 
 | ID | Scenario | Preconditions | Steps | Expected result | Actual result | chromium | firefox | webkit |
 |---|---|---|---|---|---|---|---|---|
+| TC_API_001 | API: valid password login returns the success contract and creates a session | App running (API only, no browser). | 1. POST /api/login with the valid user 2. GET /api/me | 200 + {ok:true}; /api/me returns identity and method Password matching the contract | As expected | Pass | Not run | Not run |
+| TC_API_002 | API: login rejected - wrong password | App running (API only, no browser). | 1. POST /api/login with a wrong password 2. GET /api/me | 401 + error contract; no session created (/api/me is 401) | As expected | Pass | Not run | Not run |
+| TC_API_003 | API: login rejected - missing username | App running (API only, no browser). | 1. POST /api/login with an empty username | 400 + error contract; no session created | As expected | Pass | Not run | Not run |
+| TC_API_004 | API: login rejected - locked account | App running (API only, no browser). | 1. POST /api/login with the locked user | 403 + error contract; no session created | As expected | Pass | Not run | Not run |
+| TC_API_005 | API: login rejected - empty request body | App running (API only, no browser). | 1. POST /api/login with {} | 400 + error contract; no session created | As expected | Pass | Not run | Not run |
+| TC_API_006 | API: OTP send follows the contract and never exposes the code | App running (API only, no browser). | 1. POST /api/otp/send with a random valid phone | 200 + contract (no extra fields); no 6-digit code in the response body | As expected | Pass | Not run | Not run |
+| TC_API_007 | API: OTP send rejects an invalid phone number | App running (API only, no browser). | 1. POST /api/otp/send with phone 12345 | 400 + error contract | As expected | Pass | Not run | Not run |
+| TC_API_008 | API: full OTP flow - correct code logs in and cannot be reused | App running (API only, no browser). | 1. Send OTP 2. Read OTP from the test inbox 3. Verify it 4. Verify the same code again | First verify 200; second verify 400 'request an OTP' | As expected | Pass | Not run | Not run |
+| TC_API_009 | API: three wrong OTPs lock the code, even the correct one is refused | App running (API only, no browser). | 1. Send OTP 2. Verify 3 wrong codes 3. Verify the correct code | Statuses 401, 401, 429; then the correct code gets 429 | As expected | Pass | Not run | Not run |
+| TC_API_010 | API: test endpoints refuse a missing or wrong API key | App running (API only, no browser). | 1. GET the SMS inbox without a key 2. GET it with a wrong key | Both 401 | As expected | Pass | Not run | Not run |
+| TC_API_011 | API: protected page redirects an anonymous user | App running (API only, no browser). | 1. GET /dashboard without a session (no redirect following) | 302 to /login and Cache-Control contains no-store | As expected | Pass | Not run | Not run |
 | TC_FW_001 | readJson loads a data file with the expected content | None | 1. Call readJson on login-data.json | Content is returned | As expected | Pass | Not run | Not run |
 | TC_FW_002 | readJson gives a clear error for a missing file | None | 1. Call readJson on a missing file | Error message names the missing file | As expected | Pass | Not run | Not run |
 | TC_FW_003 | randomPhoneNumber always gives 10 digits starting with 6-9 | None | 1. Call it 50 times | Every value matches the pattern | As expected | Pass | Not run | Not run |
@@ -73,4 +84,4 @@ Browsers that were not in the run show "Not run". They are never reported as pas
 | TC_SESS_007 | A different browser context has no session (test isolation) | User is logged in with the valid user and is on the dashboard. | 1. Create a new browser context 2. Open /dashboard | Redirected to /login - the session is not shared | As expected | Pass | Not run | Not run |
 | TC_SESS_008 | Session API says 401 after logout | User is logged in with the valid user and is on the dashboard. | 1. GET /api/me (expect 200) 2. Click Log out 3. GET /api/me | 200 while logged in, 401 after logout | As expected | Pass | Not run | Not run |
 
-Summary: 67 passed, 0 failed or missing, out of 67 executions (67 test cases x 1 browser(s)).
+Summary: 78 passed, 0 failed or missing, out of 78 executions (78 test cases x 1 browser(s)).

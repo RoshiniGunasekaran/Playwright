@@ -14,7 +14,7 @@ test.describe('Password login', () => {
     await verify.login.expectLoginFormReady();
   });
 
-  test('TC_LOGIN_002: valid user logs in and is redirected to the dashboard', async ({ pages, verify }) => {
+  test('TC_LOGIN_002: valid user logs in and is redirected to the dashboard', { tag: '@smoke' }, async ({ pages, verify }) => {
     await pages.loginPage.login(users.validUser.username, users.validUser.password);
 
     await verify.dashboard.expectLoggedIn(

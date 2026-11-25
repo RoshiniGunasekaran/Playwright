@@ -13,8 +13,16 @@ const users = require('./users.json');
 
 // ---------- Settings (can be changed in the .env file) ----------
 const PORT = Number(process.env.APP_PORT) || 3000;
-const TEST_MODE = process.env.TEST_MODE !== 'false';           // test tools ON unless set to "false"
-const TEST_API_KEY = process.env.TEST_API_KEY || 'local-test-key';
+// FAIL-CLOSED: the test backdoor (fake SMS inbox) is OFF unless TEST_MODE is exactly "true".
+// A forgotten variable must never switch a backdoor on.
+const TEST_MODE = process.env.TEST_MODE === 'true';
+const TEST_API_KEY = process.env.TEST_API_KEY || '';
+if (TEST_MODE && !TEST_API_KEY) {
+  console.error('TEST_MODE=true needs TEST_API_KEY. Refusing to start with an unprotected test API.');
+  process.exit(1);
+}
+// New random secret on every start unless one is given: no secret is committed to git.
+const SESSION_SECRET = process.env.SESSION_SECRET || require('crypto').randomBytes(32).toString('hex');
 const OTP_EXPIRY_SECONDS = Number(process.env.OTP_EXPIRY_SECONDS) || 60;
 const OTP_MAX_ATTEMPTS = Number(process.env.OTP_MAX_ATTEMPTS) || 3;
 const REMEMBER_ME_DAYS = 7;
@@ -28,7 +36,7 @@ app.use(express.json());
 app.use((req, res, next) => { req.body = req.body || {}; next(); }); // no body -> empty object
 app.use(session({
   name: 'sid',
-  secret: 'sample-app-secret',
+  secret: SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
   cookie: { httpOnly: true, sameSite: 'lax' },
