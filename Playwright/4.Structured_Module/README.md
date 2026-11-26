@@ -113,11 +113,12 @@ Assertions know *what to check*. Data files hold *the values*.
 | UI / E2E | `tests/auth`, `tests/otp` | ~1 s each | the screens show the result of those rules, and the user journey works |
 | Framework | `tests/framework` | fast | helpers, locators and BasePage behave as the framework promises |
 
-## CI (`.github/workflows/playwright.yml`)
-Job 1 `quality-gate` (typecheck, lint, API tests, smoke) must pass before job 2 `regression` runs every test on
-chromium, firefox and webkit as parallel matrix jobs. Reports are uploaded as artifacts even when tests fail.
-A nightly schedule runs the full matrix. Add `TEST_API_KEY` under repo Settings > Secrets.
+
 
 ## Test cases
 All test cases with scenario, preconditions, steps, expected and actual result, and status per browser:
 **`docs/TEST_CASES.md`** (generated from the real run, never typed by hand).
+
+
+Page Object Factory -> page object manager (Overall manages the pages)
+POST /api/otp/send - it takes the otp here

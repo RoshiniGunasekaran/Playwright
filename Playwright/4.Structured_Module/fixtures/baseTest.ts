@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+ mimport { test as base } from '@playwright/test';
 import { PageFactory } from '../pages/PageFactory';
 import { Assertions } from '../assertions/Assertions';
 import { randomPhoneNumber } from '../utils/common/randomData';
