@@ -1,0 +1,31 @@
+{
+    "validCustomer": { "firstName": "Roshini", "lastName": "G", "postalCode": "636001" },
+
+    "messages": {
+        "thankYou": "Thank you for your order!"
+    },
+
+    "invalidCustomers": [
+        {
+            "testName": "first name is required",
+            "firstName": "",
+            "lastName": "G",
+            "postalCode": "636001",
+            "expectedMessage": "First Name is required"
+        },
+        {
+            "testName": "last name is required",
+            "firstName": "Roshini",
+            "lastName": "",
+            "postalCode": "636001",
+            "expectedMessage": "Last Name is required"
+        },
+        {
+            "testName": "postal code is required",
+            "firstName": "Roshini",
+            "lastName": "G",
+            "postalCode": "",
+            "expectedMessage": "Postal Code is required"
+        }
+    ]
+}
