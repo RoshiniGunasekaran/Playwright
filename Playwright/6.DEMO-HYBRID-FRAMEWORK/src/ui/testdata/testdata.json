@@ -1,0 +1,23 @@
+{
+  "inventory": {
+    "items": {
+      "backpack": { "name": "Sauce Labs Backpack", "price": 29.99 },
+      "bikeLight": { "name": "Sauce Labs Bike Light", "price": 9.99 }
+    },
+    "catalog": [
+      { "name": "Sauce Labs Backpack", "price": 29.99 },
+      { "name": "Sauce Labs Bike Light", "price": 9.99 },
+      { "name": "Sauce Labs Bolt T-Shirt", "price": 15.99 },
+      { "name": "Sauce Labs Fleece Jacket", "price": 49.99 },
+      { "name": "Sauce Labs Onesie", "price": 7.99 },
+      { "name": "Test.allTheThings() T-Shirt (Red)", "price": 15.99 }
+    ]
+  },
+  "checkout": {
+    "validCustomer": { "firstName": "Priya", "lastName": "Sharma", "postalCode": "600001" },
+    "missingFirstName": { "firstName": "", "lastName": "Sharma", "postalCode": "600001" },
+    "missingLastName": { "firstName": "Priya", "lastName": "", "postalCode": "600001" },
+    "missingPostalCode": { "firstName": "Priya", "lastName": "Sharma", "postalCode": "" },
+    "backpackTotals": { "itemTotal": 29.99, "tax": 2.4, "total": 32.39 }
+  }
+}

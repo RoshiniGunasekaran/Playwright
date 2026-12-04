@@ -1,0 +1,39 @@
+{
+  "paths": {
+    "login": "/login",
+    "dashboard": "/dashboard",
+    "otpLogin": "/otp-login"
+  },
+  "titles": {
+    "login": "Login - Sample App",
+    "otpLogin": "OTP Login - Sample App",
+    "dashboard": "Dashboard - Sample App"
+  },
+  "messages": {
+    "accountLocked": "This account is locked",
+    "sessionRequired": "Please log in to continue",
+    "loggedOut": "You have been logged out"
+  },
+  "dashboard": {
+    "welcomePrefix": "Welcome, ",
+    "methodPassword": "Password",
+    "methodOtp": "OTP"
+  },
+  "session": {
+    "cookieName": "sid",
+    "rememberMeDays": 7
+  },
+  "invalidLogins": [
+    { "id": "TC_LOGIN_003", "name": "valid username with wrong password", "username": "student", "password": "WrongPass999", "expectedMessage": "Invalid username or password" },
+    { "id": "TC_LOGIN_004", "name": "unknown username with valid password", "username": "nobody", "password": "Password123", "expectedMessage": "Invalid username or password" },
+    { "id": "TC_LOGIN_005", "name": "password with wrong letter case", "username": "student", "password": "password123", "expectedMessage": "Invalid username or password" },
+    { "id": "TC_LOGIN_006", "name": "empty username", "username": "", "password": "Password123", "expectedMessage": "Username is required" },
+    { "id": "TC_LOGIN_007", "name": "empty password", "username": "student", "password": "", "expectedMessage": "Password is required" },
+    { "id": "TC_LOGIN_008", "name": "both fields empty", "username": "", "password": "", "expectedMessage": "Username is required" },
+    { "id": "TC_LOGIN_009", "name": "username with only spaces", "username": "   ", "password": "Password123", "expectedMessage": "Username is required" }
+  ],
+  "usernameBoundaries": [
+    { "id": "TC_LOGIN_011", "name": "username with exactly 50 characters is accepted by validation", "length": 50, "expectedMessage": "Invalid username or password" },
+    { "id": "TC_LOGIN_012", "name": "username with 51 characters is rejected", "length": 51, "expectedMessage": "Username must not exceed 50 characters" }
+  ]
+}

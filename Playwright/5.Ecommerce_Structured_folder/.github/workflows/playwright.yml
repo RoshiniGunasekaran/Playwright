@@ -1,0 +1,100 @@
+# =====================================================================
+# .github/workflows/playwright.yml     (CI/CD - guide step 10)
+# PURPOSE : Run the tests automatically on GitHub for every push / pull
+#           request, and keep the report even when tests fail.
+#
+# ONE-TIME SETUP: in GitHub go to  Settings > Secrets and variables >
+# Actions > New repository secret  and add:
+#       SAUCE_PASSWORD  =  secret_sauce
+# (The SauceDemo password is public, but this is how real secrets are stored.)
+# =====================================================================
+name: Playwright Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # lets you start it manually from the Actions tab
+
+env:
+  BASE_URL: https://www.saucedemo.com
+  STANDARD_USER: standard_user
+  LOCKED_OUT_USER: locked_out_user
+  PROBLEM_USER: problem_user
+  PERFORMANCE_GLITCH_USER: performance_glitch_user
+  ERROR_USER: error_user
+  VISUAL_USER: visual_user
+  SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+
+jobs:
+  # ---- Job 1: small, fast smoke suite. If it fails we stop early. ----
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run smoke tests
+        run: npx playwright test --grep @smoke --project=chromium
+      - name: Upload report (even when tests fail)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-report
+          path: reports/
+          retention-days: 14
+
+  # ---- Job 1b: Cucumber (BDD) scenarios. Runs after smoke, in Chromium. ----
+  cucumber:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run Cucumber scenarios
+        run: npx cucumber-js
+      - name: Upload Cucumber report (even when scenarios fail)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report
+          path: reports/cucumber/
+          retention-days: 14
+
+  # ---- Job 2: the full suite, one job per browser, in parallel. ----
+  full:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false # a failure in one browser must not hide the others
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Run full suite
+        run: npx playwright test --project=${{ matrix.browser }}
+      - name: Upload report (even when tests fail)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-report-${{ matrix.browser }}
+          path: reports/
+          retention-days: 14

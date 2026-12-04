@@ -1,0 +1,31 @@
+{
+  "name": "5-ecommerce-structured-folder",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript automation framework for https://www.saucedemo.com (beginner-friendly, industry-standard structure)",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:smoke": "playwright test --grep @smoke --project=chromium",
+    "test:main": "playwright test purchase-flow --project=chromium",
+    "test:headed": "playwright test --headed --project=chromium",
+    "test:ui": "playwright test --ui",
+    "cucumber": "cucumber-js",
+    "cucumber:smoke": "cucumber-js --tags @smoke",
+    "cucumber:main": "cucumber-js --tags @main",
+    "cucumber:dry": "cucumber-js --dry-run",
+    "test:full": "node scripts/run-all.js",
+    "report": "playwright show-report reports/html-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.7",
+    "dotenv": "^18.0.10",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
