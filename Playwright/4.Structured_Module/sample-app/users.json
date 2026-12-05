@@ -1,4 +1,0 @@
-{
-  "student": { "password": "Password123", "fullName": "Student User", "locked": false },
-  "locked_user": { "password": "Password123", "fullName": "Locked User", "locked": true }
-}

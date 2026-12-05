@@ -24,3 +24,5 @@ export class testData {
     backpackTotals: { itemTotal: 29.99, tax: 2.4, total: 32.39 },
   } as const;
 }
+
+// use the format for the json

@@ -98,3 +98,5 @@ test.describe('SauceDemo - Inventory', () => {
     await expect(OpenApp.inventoryPage().cartBadgeLocator()).toBeHidden();
   });
 });
+
+// use the const in the spec file and get the methods

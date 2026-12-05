@@ -15,7 +15,6 @@ export class PageObjectFactory {
     this.page = page;
   }
 
-  // Changed from private to public so tests can call them
   public loginPage(): LoginPage {
     if (!this.loginPageObj) {
       this.loginPageObj = new LoginPage(this.page);

@@ -1,0 +1,82 @@
+{
+  "search": {
+    "validTerm": "Pliers",
+    "partialTerm": "Pl",
+    "noResultsTerm": "xyznonexistent123",
+    "specialCharacterTerm": "@#$%"
+  },
+  "category": {
+    "name": "Hammer"
+  },
+  "sort": {
+    "firstAZ": "Adjustable Wrench",
+    "nameAZ": "name-a-to-z",
+    "priceLowToHigh": "low-to-high"
+  },
+  "filters": {
+    "category": "Hand Tools",
+    "brand": "ForgeFlex Tools",
+    "minPrice": 10,
+    "maxPrice": 100
+  },
+  "stock": {
+    "outOfStockProduct": "Long Nose Pliers"
+  },
+  "passwordRules": {
+    "weakPassword": "abc"
+  },
+  "invalidEmail": "not-an-email",
+  "register": {
+    "firstName": "QA",
+    "lastName": "Tester",
+    "dob": "1990-01-01",
+    "street": "1 Test Street",
+    "postcode": "12345",
+    "city": "Testville",
+    "state": "Test State",
+    "country": "United States",
+    "phone": "0123456789",
+    "password": "QaTest#2026secure"
+  },
+  "login": {
+    "invalidEmail": "wrong@example.com",
+    "invalidPassword": "WrongPassword123",
+    "emptyEmail": "",
+    "emptyPassword": ""
+  },
+  "contact": {
+    "name": "QA Tester",
+    "email": "qa@example.com",
+    "subject": "Customer service",
+    "message": "Automated test message. Please ignore.",
+    "invalidEmail": "invalidemail"
+  },
+  "cart": {
+    "defaultQuantity": 1,
+    "updatedQuantity": 2,
+    "multipleProducts": 2,
+    "inCartQuantity": 3,
+    "zeroTotalText": "$0.00"
+  },
+  "checkout": {
+    "street": "123 Test Street",
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "postcode": "641001",
+    "country": "India",
+    "phone": "9876543210"
+  },
+  "payment": {
+    "method": "Cash on Delivery"
+  },
+  "profile": {
+    "updatedPhone": "0987654321"
+  },
+  "passwordReset": {
+    "invalidEmail": "invalid-email",
+    "unregisteredEmail": "unknown.customer@example.com"
+  },
+  "invalidRegister": {
+    "phone": "abc"
+  }
+}

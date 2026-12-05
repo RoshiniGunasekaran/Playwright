@@ -1,7 +1,7 @@
 import { test as base, chromium, Browser, Page } from '@playwright/test';
 import { PageObjectFactory } from '../ui/pages/PageObjectFactory';
 import { routes } from '../constants/routes';
-import testData from '../ui/testdata/testdata';
+import { testData } from '../ui/testdata/testdata';
 
 /** Holds the browser for one test. Each test gets its own. */
 type BrowserState = { browser?: Browser };

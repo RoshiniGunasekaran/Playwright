@@ -1,8 +1,0 @@
-node_modules/
-dist/
-allure-results/
-allure-report/
-screenshots/
-test-results/
-playwright-report/
-.env
